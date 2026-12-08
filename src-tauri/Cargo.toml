@@ -1,0 +1,26 @@
+[package]
+name = "mindpages"
+version = "0.1.0"
+description = "MindPages — Offline-first visual thinking, mind mapping, engineering notes and project planning desktop application"
+authors = ["MindPages Engineering"]
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "mindpages_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+tempfile = "3"
